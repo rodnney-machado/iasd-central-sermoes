@@ -4,7 +4,7 @@ Biblioteca de sermões web do Culto Divino. Projeto independente do EVA Insights
 
 ## Apresentações
 
-- **27/12/2026 — Quando Deus transforma quem somos** (Gênesis 32:22–32), Rodnney C. Machado.
+- **26/12/2026 — Quando Deus transforma quem somos** (Gênesis 32:22–32), Rodnney C. Machado.
 
 Abra `index.html` ou `sermoes/2026-12-26-jaco/index.html`. Cada apresentação gerada é um HTML autocontido, com o motor Three.js incorporado: não precisa de servidor, internet ou CDN para ser apresentada. As cenas são ilustrações tridimensionais estilizadas, não reconstruções históricas exatas.
 
