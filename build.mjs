@@ -1,0 +1,10 @@
+import {build} from 'esbuild';
+import {readFile,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+const slug=process.argv[2]||'2026-12-26-jaco';
+if(!/^[a-z0-9-]+$/.test(slug))throw new Error('Identificador de sermão inválido.');
+const folder=resolve('sermoes',slug);
+const result=await build({entryPoints:['engine/app.js'],bundle:true,write:false,format:'iife',target:'es2020',minify:true,legalComments:'inline',alias:{'sermon-data':resolve(folder,'slides.js')}});
+const template=await readFile('engine/template.html','utf8'), css=await readFile('engine/style.css','utf8');
+await writeFile(resolve(folder,'index.html'),template.replace('/*STYLE*/',css).replace('/*BUNDLE*/',result.outputFiles[0].text.replace(/<\/script/gi,'<\\/script')));
+console.log('Apresentação autocontida gerada: '+slug);
